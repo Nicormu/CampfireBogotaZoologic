@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Pocion : MonoBehaviour
+public class Potion : MonoBehaviour
 {
     void Start()
     {

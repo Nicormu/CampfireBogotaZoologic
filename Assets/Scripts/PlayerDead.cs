@@ -8,7 +8,7 @@ public class PlayerDead : MonoBehaviour
     public GameObject deathMenu;
     
     private Animator anim;
-    private bool isDead = false;
+    public bool IsDead { get; private set; } = false;
 
     void Start()
     {
@@ -18,7 +18,7 @@ public class PlayerDead : MonoBehaviour
     private void OnCollisionEnter2D(Collision2D collision)
     {
         // Check if we hit an enemy and we aren't already dead
-        if (collision.gameObject.CompareTag(enemyTag) && !isDead)
+        if (collision.gameObject.CompareTag(enemyTag) && !IsDead)
         {
             Die();
         }
@@ -26,7 +26,7 @@ public class PlayerDead : MonoBehaviour
 
     void Die()
     {
-        isDead = true;
+        IsDead = true;
         
         // 1. Play the animation
         if (anim != null)

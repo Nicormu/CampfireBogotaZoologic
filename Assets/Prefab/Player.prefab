@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 8902028032987716431}
   - component: {fileID: 1209397859225767188}
   - component: {fileID: 6214045352048171000}
+  - component: {fileID: 1263452875247370368}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -32,8 +33,8 @@ Transform:
   m_GameObject: {fileID: 2762837806849484751}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.2, y: -2.94, z: 0}
-  m_LocalScale: {x: 0.14007173, y: 0.1349556, z: 0.9999999}
+  m_LocalPosition: {x: -1.93, y: -3.22, z: 0}
+  m_LocalScale: {x: 6, y: 5.7808495, z: 42.83519}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 8426528377888648421}
@@ -88,12 +89,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -597381951944523737, guid: ba943c20b36102e4e9ce572574dc0118, type: 3}
+  m_Sprite: {fileID: -3827953150977585506, guid: 2c663b6d9dd9ccd4aa7a91ed8e03d2dd, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 7.79, y: 9.680114}
+  m_Size: {x: 0.2, y: 0.25}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -137,10 +138,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 870696508dc74ed4abf5e212402c6f12, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  speed: 5
   minspeed: 5
   maxspeed: 8
-  jumpForce: 5
+  jumpForce: 7
   groundCheck: {fileID: 8426528377888648421}
   checkRadius: 0.2
   groundLayer:
@@ -191,7 +191,7 @@ CapsuleCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 07ba5e2edf3d29146a3ebb926b09a4e5, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -215,8 +215,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.1110985, y: 0.2467923}
-  m_Size: {x: 5.6420984, y: 9.186529}
+  m_Offset: {x: -0.00094360113, y: -0.0036337613}
+  m_Size: {x: 0.11146393, y: 0.22121353}
   m_Direction: 0
 --- !u!114 &6214045352048171000
 MonoBehaviour:
@@ -233,6 +233,18 @@ MonoBehaviour:
   enemyTag: Enemy
   deathAnimTrigger: Die
   deathMenu: {fileID: 0}
+--- !u!114 &1263452875247370368
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2762837806849484751}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ea31132db289424e92ba353e07dd43e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimation
 --- !u!1 &7409461633606740235
 GameObject:
   m_ObjectHideFlags: 0
@@ -258,7 +270,7 @@ Transform:
   m_GameObject: {fileID: 7409461633606740235}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.16, y: -4.81, z: 0}
+  m_LocalPosition: {x: 0.011, y: -0.135, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

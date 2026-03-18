@@ -1,107 +1,42 @@
 using UnityEngine;
 
-public class PlayerMovemente : MonoBehaviour
+public class PlayerMovement : MonoBehaviour
 {
-    public float speed = 5.0f;
+    // Speed Settings
     public float minspeed = 5.0f;
     public float maxspeed = 10.0f;
+    private float currentSpeed;
 
-    private float movementX;
-
-    private SpriteRenderer sr;
-    private Rigidbody2D rb;
-    private Animator animator;
-
+    // Jump Settings
     public float jumpForce = 10.0f;
+    public Transform groundCheck;
+    public float checkRadius = 0.2f;
+    public LayerMask groundLayer;
 
-    [Header("Grounded Settings")]
-    public Transform groundCheck;      // Create an empty child at penguin's feet and drag it here
-    public float checkRadius = 0.2f;   // Small circle size
-    public LayerMask groundLayer;      // Set this to the layer your Tilemap is on
-    private bool isGrounded;           // Replaces isColliding for jumping logic
+    private Rigidbody2D rb;
+    private bool isGrounded;
+
+    // These allow the Animation script to see what's happening
+    public float MoveX { get; private set; }
+    public bool IsSprinting { get; private set; }
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        sr = GetComponent<SpriteRenderer>();
-        animator = GetComponent<Animator>();
     }
 
     void Update()
     {
-        // Check if the feet are touching the ground layer
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, checkRadius, groundLayer);
+        MoveX = Input.GetAxisRaw("Horizontal");
+        IsSprinting = Input.GetKey(KeyCode.LeftShift) && MoveX != 0;
 
-        movementX = Input.GetAxisRaw("Horizontal");
+        currentSpeed = IsSprinting ? maxspeed : minspeed;
+        rb.linearVelocity = new Vector2(MoveX * currentSpeed, rb.linearVelocity.y);
 
-        if (movementX < 0)
-        {
-            sr.flipX = true;
-        }
-        else if (movementX > 0)
-        {
-            sr.flipX = false;
-        }
-
-        AnimatorManager();
-        Sprint();
-        
-        rb.linearVelocity = new Vector2(movementX * speed, rb.linearVelocity.y);
-        
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            Jump();
-        }
-    }
-
-    void Jump()
-    {
-        // Now it only jumps if the groundCheck is actually touching the floor
-        if (isGrounded)
+        if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
-        }
-    }
-
-    float Sprint()
-    {
-        if (Input.GetKey(KeyCode.LeftShift))
-        {
-            speed = maxspeed;
-        }
-        else
-        {
-            speed = minspeed;
-        }
-        return speed;
-    }
-
-    void AnimatorManager()
-    {
-        if (movementX == 0)
-        {
-            animator.SetBool("isWalking", false);
-            animator.SetBool("isRunning", false);
-        }
-        else if (movementX != 0 && Input.GetKey(KeyCode.LeftShift))
-        {
-            animator.SetBool("isWalking", false);
-            animator.SetBool("isRunning", true);
-        }
-        else
-        {
-            animator.SetBool("isWalking", true);
-            animator.SetBool("isRunning", false);
-        }
-    }
-    
-    // Draw the circle in the editor so you can see where the "feet" are
-    private void OnDrawGizmosSelected()
-    {
-        if (groundCheck != null)
-        {
-            Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(groundCheck.position, checkRadius);
         }
     }
 }

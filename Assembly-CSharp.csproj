@@ -52,15 +52,16 @@
     <Compile Include="Assets\Scripts\Potion.cs" />
     <Compile Include="Assets\Scripts\PointsPlayer.cs" />
     <Compile Include="Assets\Scripts\DieMenu.cs" />
-    <Compile Include="Assets\Scripts\Camera.cs" />
+    <Compile Include="Assets\Scripts\PlayerAnimation.cs" />
     <Compile Include="Assets\Scripts\ChangeLevel.cs" />
+    <Compile Include="Assets\Scripts\IceOnCollision.cs" />
+    <Compile Include="Assets\Scripts\PlayerCamera.cs" />
     <Compile Include="Assets\Scripts\PointDisplay.cs" />
+    <Compile Include="Assets\Scripts\Scientist.cs" />
+    <Compile Include="Assets\Scripts\MainMenu.cs" />
     <Compile Include="Assets\Scripts\End.cs" />
     <Compile Include="Assets\Scripts\PlayerDead.cs" />
-    <Compile Include="Assets\Scripts\Ice.cs" />
     <Compile Include="Assets\Scripts\PlayerMovement.cs" />
-    <Compile Include="Assets\Scripts\Menu.cs" />
-    <Compile Include="Assets\Scripts\Cientific.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />

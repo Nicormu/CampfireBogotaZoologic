@@ -1,25 +1,28 @@
 using UnityEngine;
-using TMPro; // Essential for TextMesh Pro components
+using TMPro;
 
+// This code goes inside the text inside Highscore named "PointTexts"
+// Dont forget to put the player
 public class PointDisplay : MonoBehaviour
 {
-    // Drag your Player object into this slot in the Inspector
-    public PointsPlayer playerScript; 
-    
+    // Player
+    public PointsPlayer player; 
+    // Text to modify 
     private TextMeshProUGUI textMesh;
 
     void Start()
     {
-        // Automatically finds the Text component on this object
+        // Finds the Text component on this object
         textMesh = GetComponent<TextMeshProUGUI>();
     }
 
     void Update()
     {
-        if (playerScript != null)
+        // Check if ther is player object
+        if (player != null)
         {
-            // Updates the text to show "Points: " followed by the variable value
-            textMesh.text = (playerScript.points * 100).ToString();
+            // Updates the text to show the points * 100
+            textMesh.text = (player.points * 100).ToString();
         }
     }
 }
